@@ -1,0 +1,3 @@
+source_type,source_name,title,description,latitude,longitude,timestamp,confidence_score,tags
+HUMINT,Patrol Debrief,Roadside observation,Observer identified temporary barricade activity near ridge bend,34.241,74.914,2026-04-18T10:15:00Z,0.76,"roadblock,patrol"
+HUMINT,Field Team Bravo,Night movement note,Local contact reported 3 to 4 individuals moving southbound after dusk,34.172,74.857,2026-04-18T12:40:00Z,0.71,"movement,night"

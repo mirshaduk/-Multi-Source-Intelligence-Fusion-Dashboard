@@ -1,0 +1,30 @@
+[
+  {
+    "source_type": "OSINT",
+    "source_name": "Portal Monitoring",
+    "title": "Supply chain mention in public notice",
+    "description": "A public-facing supply bulletin references increased fuel movement to the valley district.",
+    "latitude": 34.284,
+    "longitude": 74.888,
+    "timestamp": "2026-04-18T08:45:00Z",
+    "confidence_score": 0.68,
+    "tags": ["fuel", "notice", "logistics"],
+    "metadata": {
+      "channel": "bulletin"
+    }
+  },
+  {
+    "source_type": "OSINT",
+    "source_name": "Social Listening",
+    "title": "Repeated route discussion detected",
+    "description": "Monitored social posts show recurring mentions of the same mountain route over the last 24 hours.",
+    "latitude": 34.204,
+    "longitude": 74.946,
+    "timestamp": "2026-04-18T09:25:00Z",
+    "confidence_score": 0.74,
+    "tags": ["route", "monitoring", "social"],
+    "metadata": {
+      "channel": "social"
+    }
+  }
+]
