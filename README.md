@@ -35,6 +35,34 @@ frontend/
 
 ## Backend Setup
 
+Two backend modes are available in this repository:
+
+- `Netlify serverless backend`: the production deployment target, implemented in `frontend/netlify/functions`
+- `Legacy FastAPI backend`: the original local prototype in `backend/`
+
+### Netlify-Compatible Serverless Backend
+
+Netlify currently supports Functions built with JavaScript, TypeScript, and Go. This repository now uses JavaScript Netlify Functions plus Netlify Blobs for persisted dashboard records in deployed environments.
+
+Key serverless files:
+
+- `frontend/netlify/functions/health.mjs`
+- `frontend/netlify/functions/intelligence.mjs`
+- `frontend/netlify/functions/intelligence-id.mjs`
+- `frontend/netlify/functions/ingest-upload.mjs`
+- `frontend/netlify/functions/ingest-mongodb-sync.mjs`
+- `frontend/netlify/functions/ingest-s3-sync.mjs`
+
+The deployed frontend should call the same-site API path:
+
+```text
+/api
+```
+
+For Netlify local development, use `netlify dev` so the frontend and functions run together.
+
+### Legacy FastAPI Backend
+
 ```powershell
 cd "C:\Users\MIRSHAD\Documents\Multi-Source Intelligence Fusion Dashboard\backend"
 python -m pip install -r requirements.txt --target .vendor
@@ -51,7 +79,9 @@ npm run dev
 
 The frontend expects the backend at `http://127.0.0.1:8000`.
 
-For deployed frontend environments, set `VITE_API_BASE` to the backend API URL.
+By default, the frontend now targets same-site `/api` routes so it works with Netlify Functions.
+
+For standalone local frontend development against the legacy FastAPI service, set `VITE_API_BASE` to the backend API URL.
 
 Example:
 
@@ -73,12 +103,18 @@ VITE_API_BASE=https://your-backend-host/api
 - `POST /api/ingest/mongodb/sync`
 - `POST /api/ingest/s3/sync`
 
+## Netlify Deployment Notes
+
+- The root [netlify.toml](C:/Users/MIRSHAD/Documents/Multi-Source%20Intelligence%20Fusion%20Dashboard/netlify.toml) sets the site base to `frontend` and publish directory to `dist`.
+- Because the base directory is `frontend`, Netlify will pick up functions from `frontend/netlify/functions`.
+- Data written by the serverless backend is stored in Netlify Blobs, which is better suited to this prototype than in-memory state on stateless functions.
+
 ## MVP Notes
 
 - The map is a custom SVG operational terrain view with latitude/longitude projection.
 - `MongoDB` and `S3` sync are implemented as realistic demo ingestion routes using seeded data.
-- Uploaded images are stored as base64 data URLs in memory for demo speed.
-- Data persistence is currently in-memory and resets on server restart.
+- Uploaded images are stored as base64 data URLs for demo speed.
+- Netlify deploys now persist records in Netlify Blobs, while the legacy FastAPI backend remains an optional local prototype.
 
 ## Next Up
 
