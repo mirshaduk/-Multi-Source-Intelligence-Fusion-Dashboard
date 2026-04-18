@@ -51,6 +51,14 @@ npm run dev
 
 The frontend expects the backend at `http://127.0.0.1:8000`.
 
+For deployed frontend environments, set `VITE_API_BASE` to the backend API URL.
+
+Example:
+
+```text
+VITE_API_BASE=https://your-backend-host/api
+```
+
 ## Sample Ingestion Files
 
 - [humint_reports.csv](C:/Users/MIRSHAD/Documents/Multi-Source%20Intelligence%20Fusion%20Dashboard/samples/humint_reports.csv)
